@@ -31,7 +31,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx cap sync android
+
+      - name: Prepare Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
       - name: Build debug APK
         run: |
