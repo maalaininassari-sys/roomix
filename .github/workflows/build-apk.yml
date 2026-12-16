@@ -38,6 +38,7 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+          ls -la android
 
       - name: Build debug APK
         run: |
@@ -49,3 +50,11 @@ jobs:
           name: app-debug.apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+```[cite: 3]
+
+### خطوات التنفيذ
+
+* احذف محتوى **`.github/workflows/build-apk.yml`** والصق الكود أعلاه بالكامل[cite: 3].
+* احفظ وارفع التعديل (`Commit`) إلى فرع `main` ثم راقب تبويب **Actions** (تأكد أنك تنظر إلى أحدث تشغيل باسم تحديث `build-apk.yml` وليس تشغيلاً قديماً)[cite: 3, 5].
+
+إذا ما زال يظهر نفس الخطأ في التشغيل الجديد، انسخ سطور خطوة **Prepare Android project** و **Build debug APK** هنا وسأعطيك الحل الدقيق فوراً.
