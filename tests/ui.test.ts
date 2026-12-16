@@ -40,11 +40,3 @@ describe('interface : parcours complet sans erreur', () => {
     console.error = orig; expect(errors).toEqual([]);
   }, 30000);
 });
-```[cite: 3]
-
-### خطوات التطبيق
-
-1. استبدل محتوى **`tests/ui.test.ts`** بالكود أعلاه مع الإبقاء على باقي ملفات المشروع كما هي[cite: 3].
-2. ارفع التعديل إلى فرع `main` في مستودعك على GitHub ليُعاد تشغيل `npm test` ثم `npm run build` و `npx cap sync android` و `./gradlew assembleDebug` ويستخرج ملف `app-debug.apk` في قسم **Artifacts**[cite: 2, 3].
-
-هل تريد أن أعدّل لك هذا الملف فقط أم تفضّل أن أتحقق من خطوة بناء Gradle في `.github/workflows/build-apk.yml` أيضاً؟
