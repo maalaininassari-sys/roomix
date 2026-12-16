@@ -36,7 +36,7 @@ describe('interface : parcours complet sans erreur', () => {
     expect(document.documentElement.dir).toBe('rtl'); expect($('#app').textContent).toContain('الوضع الليلي');
     await click('[data-nav=rooms]'); expect($('#app').textContent).toContain('القاعة 01');
     await click('[data-nav=settings]'); await click('[data-act=theme]'); expect(document.documentElement.dataset.theme).toBe('dark');
-    await click('[data-nav=lang][data-v=fr]'); expect(document.documentElement.dir).toBe('ltr');
+    await click('[data-act=lang][data-v=fr]'); expect(document.documentElement.dir).toBe('ltr');
     console.error = orig; expect(errors).toEqual([]);
   }, 30000);
 });
