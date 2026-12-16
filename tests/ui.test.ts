@@ -27,14 +27,24 @@ describe('interface : parcours complet sans erreur', () => {
       if ($('[data-act=back]')) await click('[data-act=back]'); else await click('[data-nav=settings]');
     }
     for (const s of ['rooms', 'stats', 'settings', 'dashboard']) { await click(`[data-nav=${s}]`); expect($('.screen').innerHTML.length).toBeGreaterThan(100); }
-    await click('[data-nav=rooms]'); await click('.room'); await click('[data-go^="book:"]'); await click('[data-act=submit-book]');
+    await click('[data-nav=rooms]'); await click('.room'); await click('[data-go^="book:"]');
+    set('#f-start', '16:00'); set('#f-end', '18:00');
+    await click('[data-act=submit-book]');
     expect($('#app').textContent).toContain('Demande envoyée');
     await click('[data-act=home]'); await click('[data-nav=settings]'); await click('[data-go=requests]'); expect(document.querySelectorAll('[data-act=approve]').length).toBeGreaterThan(0);
     await click('[data-act=back]'); await click('[data-nav=settings]'); await click('[data-act=lang][data-v=ar]');
     expect(document.documentElement.dir).toBe('rtl'); expect($('#app').textContent).toContain('الوضع الليلي');
     await click('[data-nav=rooms]'); expect($('#app').textContent).toContain('القاعة 01');
     await click('[data-nav=settings]'); await click('[data-act=theme]'); expect(document.documentElement.dataset.theme).toBe('dark');
-    await click('[data-act=lang][data-v=fr]'); expect(document.documentElement.dir).toBe('ltr');
+    await click('[data-nav=lang][data-v=fr]'); expect(document.documentElement.dir).toBe('ltr');
     console.error = orig; expect(errors).toEqual([]);
   }, 30000);
 });
+```[cite: 3]
+
+### خطوات التطبيق
+
+1. استبدل محتوى **`tests/ui.test.ts`** بالكود أعلاه مع الإبقاء على باقي ملفات المشروع كما هي[cite: 3].
+2. ارفع التعديل إلى فرع `main` في مستودعك على GitHub ليُعاد تشغيل `npm test` ثم `npm run build` و `npx cap sync android` و `./gradlew assembleDebug` ويستخرج ملف `app-debug.apk` في قسم **Artifacts**[cite: 2, 3].
+
+هل تريد أن أعدّل لك هذا الملف فقط أم تفضّل أن أتحقق من خطوة بناء Gradle في `.github/workflows/build-apk.yml` أيضاً؟
